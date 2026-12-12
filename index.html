@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f2f8f5">
+  <!-- SHEETPROOF_TOKEN -->
+  <title>SheetProof</title>
+  <link rel="stylesheet" href="/app.css">
+  <script src="/app.js" defer></script>
+</head>
+<body>
+  <div class="app-shell">
+    <header class="topbar">
+      <a class="brand" href="#top" aria-label="SheetProof">
+        <span class="brand-mark">S</span>
+        <span class="brand-copy"><strong>SheetProof</strong><small data-i18n="brandTag">فحص بياناتك بثقة</small></span>
+      </a>
+      <div class="top-actions">
+        <span class="local-badge"><i></i><span data-i18n="localOnly">معالجة محلية</span></span>
+        <button class="language-button" id="languageButton" type="button" aria-label="Switch language">EN</button>
+        <button class="theme-button" id="themeButton" type="button" aria-label="تفعيل الوضع الداكن" aria-pressed="false">
+          <span class="theme-icon" id="themeIcon" aria-hidden="true">◐</span>
+          <span id="themeLabel">الوضع الداكن</span>
+        </button>
+        <button class="exit-button" id="exitButton" hidden type="button" data-i18n="exit">إغلاق البرنامج</button>
+      </div>
+    </header>
+
+    <main id="top">
+      <section class="intro">
+        <div>
+          <p class="eyebrow" data-i18n="eyebrow">جودة بيانات أوضح، في لحظات</p>
+          <h1 data-i18n="title">افحص جدول بياناتك</h1>
+          <p class="intro-copy" data-i18n="subtitle">اكتشف القيم الناقصة والتكرارات ومشكلات البريد الإلكتروني، ثم راجع تقريراً منظماً.</p>
+        </div>
+        <div class="intro-stamp" aria-hidden="true"><span>✓</span><small>CSV<br>XLSX</small></div>
+      </section>
+
+      <section class="workspace-card" aria-labelledby="fileHeading">
+        <div class="section-heading">
+          <div class="step-number">01</div>
+          <div><h2 id="fileHeading" data-i18n="chooseTitle">اختر ملفاً للفحص</h2><p data-i18n="chooseHint">ملفات CSV وExcel بصيغة XLSX، حتى 25 ميغابايت</p></div>
+        </div>
+
+        <input id="fileInput" type="file" accept=".csv,.xlsx,text/csv,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet" hidden>
+        <div class="drop-zone" id="dropZone" tabindex="0" role="button" aria-controls="fileInput">
+          <div class="upload-symbol" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 16V4m0 0L7.5 8.5M12 4l4.5 4.5M5 15v4h14v-4"/></svg></div>
+          <div class="drop-copy"><strong data-i18n="dropTitle">اسحب الملف وأفلته هنا</strong><span data-i18n="dropHint">أو اختره من جهازك</span></div>
+          <button class="button button-secondary" id="browseButton" type="button" data-i18n="browse">اختيار ملف</button>
+        </div>
+
+        <div class="file-card hidden" id="fileCard">
+          <div class="file-icon" id="fileIcon">CSV</div>
+          <div class="file-meta"><strong id="fileName">—</strong><span id="fileSize">—</span></div>
+          <span class="file-ready" id="fileReady" data-i18n="ready">جاهز</span>
+          <button class="icon-button" id="removeFileButton" type="button" aria-label="Remove file">×</button>
+        </div>
+
+        <div class="sheets-panel hidden" id="sheetsPanel">
+          <div class="sheets-title"><strong data-i18n="sheetsTitle">أوراق المصنف</strong><button type="button" id="selectAllSheets" class="text-button" data-i18n="selectAll">تحديد الكل</button></div>
+          <div class="sheet-list" id="sheetList"></div>
+          <p class="helper-text" data-i18n="sheetsHint">ستُفحص الأوراق المحددة فقط.</p>
+        </div>
+
+        <div class="action-row">
+          <button class="button button-secondary hidden" id="retryButton" type="button" data-i18n="retry">Retry</button>
+          <button class="button button-primary" id="inspectButton" type="button" disabled><span class="button-check">↗</span><span data-i18n="start">بدء الفحص</span></button>
+          <span class="privacy-note"><span aria-hidden="true">▣</span><span data-i18n="privacy">ملفاتك لا تغادر هذا الجهاز</span></span>
+        </div>
+
+        <div class="progress-area hidden" id="progressArea" aria-live="polite">
+          <div class="progress-copy"><strong id="progressLabel" data-i18n="uploading">جارٍ رفع الملف محلياً…</strong><span id="progressPercent">0%</span></div>
+          <div class="progress-track"><div class="progress-fill" id="progressFill"></div></div>
+        </div>
+      </section>
+
+      <section class="results-section" id="resultsSection" aria-labelledby="resultsTitle">
+        <div class="results-header">
+          <div class="section-heading compact">
+            <div class="step-number">02</div>
+            <div><h2 id="resultsTitle" data-i18n="resultsTitle">نتائج الفحص</h2><p id="resultSubtitle" data-i18n="resultsHint">ستظهر الملخصات والتفاصيل هنا بعد الفحص.</p></div>
+          </div>
+          <div class="report-actions hidden" id="reportActions">
+            <button class="button button-secondary" id="downloadButton" type="button"><span aria-hidden="true">↓</span><span data-i18n="download">تنزيل التقرير</span></button>
+            <button class="button button-primary small-primary" id="openReportButton" hidden type="button"><span aria-hidden="true">↗</span><span data-i18n="openReport">فتح في Excel</span></button>
+          </div>
+        </div>
+
+        <div class="stats-grid" id="statsGrid">
+          <article class="stat-card rows-stat"><span class="stat-icon rows-icon">▤</span><div><span class="stat-label" data-i18n="rows">صفوف البيانات</span><strong id="rowCount">—</strong></div></article>
+          <article class="stat-card issues-stat"><span class="stat-icon issue-icon">!</span><div><span class="stat-label" data-i18n="issues">المشكلات المكتشفة</span><strong id="issueCount">—</strong></div></article>
+          <article class="stat-card sheets-stat"><span class="stat-icon sheet-icon">▦</span><div><span class="stat-label" data-i18n="sheetsInspected">الأوراق المفحوصة</span><strong id="sheetCount">—</strong></div></article>
+        </div>
+
+        <div class="issue-card">
+          <div class="table-heading"><div><h3 data-i18n="detailsTitle">تفاصيل المشكلات</h3><span id="issueCaption" data-i18n="detailsHint">اختر ملفاً وابدأ الفحص لعرض التفاصيل.</span></div><span class="table-count" id="tableCount">0</span></div>
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th data-i18n="colType">نوع المشكلة</th><th data-i18n="colSheet">الورقة</th><th data-i18n="colRow">الصف</th><th data-i18n="colColumn">العمود</th><th data-i18n="colValue">القيمة</th><th data-i18n="colDescription">الوصف</th></tr></thead>
+              <tbody id="issuesBody"><tr class="empty-row"><td colspan="6" data-i18n="emptyTable">لا توجد نتائج لعرضها بعد.</td></tr></tbody>
+            </table>
+          </div>
+          <div class="table-footer hidden" id="tableFooter"></div>
+        </div>
+      </section>
+
+      <section class="activity-card" aria-labelledby="activityTitle">
+        <div class="activity-heading"><div class="activity-dot"></div><h2 id="activityTitle" data-i18n="activityTitle">سجل النشاط</h2><button type="button" id="clearLogButton" class="text-button" data-i18n="clearLog">مسح السجل</button></div>
+        <ol class="activity-list" id="activityList"><li class="activity-empty" data-i18n="activityEmpty">ستظهر هنا حالة الفحص والرسائل المهمة.</li></ol>
+      </section>
+    </main>
+    <footer><span>SheetProof</span><span data-i18n="footer">أداة محلية لفحص ملفات الجداول</span></footer>
+  </div>
+  <div class="toast-region" id="toastRegion" role="status" aria-live="polite"></div>
+</body>
+</html>
